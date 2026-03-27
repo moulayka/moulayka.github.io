@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revue OCR Médical Open Source - Moulayka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .prose h2 { color: #1e40af; font-weight: 700; margin-top: 2rem; margin-bottom: 1rem; font-size: 1.5rem; }
+        .prose h3 { color: #1e3a8a; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.25rem; }
+        .prose p { margin-bottom: 1rem; line-height: 1.7; color: #374151; }
+        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; color: #374151; }
+        .prose li { margin-bottom: 0.5rem; }
+        .citation { background-color: #0284c7; color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem; vertical-align: super; cursor: pointer; text-decoration: none; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation simplifiée -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="../index.html" class="text-blue-600 hover:text-blue-800 font-semibold flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i> Retour à l'accueil
+            </a>
+            <span class="text-gray-500 text-sm">Portfolio Académique</span>
+        </div>
+    </nav>
+
+    <!-- Contenu Principal -->
+    <article class="max-w-4xl mx-auto px-4 py-12 bg-white shadow-lg rounded-xl mt-8 mb-12">
+        <header class="mb-8 border-b pb-6">
+            <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">Recherche & Analyse</span>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mt-4 mb-2">Revue des Algorithmes OCR Open Source pour la Reconnaissance d'Ordonnances Médicales</h1>
+            <p class="text-gray-600 italic">Analyse comparative des solutions Tesseract, PaddleOCR et EasyOCR appliquées au domaine médical.</p>
+        </header>
+
+        <div class="prose max-w-none">
+            <h2>1. État de l'Art des Technologies OCR Open Source</h2>
+            <p>Le paysage des algorithmes de reconnaissance optique de caractères (OCR) open source est dominé par une concurrence active entre plusieurs outils matures. L'analyse met en lumière la primauté de deux solutions principales : <strong>Tesseract</strong> et <strong>PaddleOCR</strong>.</p>
+            
+            <h3>Tesseract OCR</h3>
+            <p>Développé initialement par Hewlett-Packard puis open-sourcé par Google, Tesseract représente un pilier historique. Sa version 4.x utilise des réseaux LSTM, atteignant une précision élevée (souvent citée autour de <strong>97%</strong>) sur les documents imprimés en anglais. Cependant, son efficacité diminue sur les documents médicaux manuscrits ou de mauvaise qualité.</p>
+
+            <h3>PaddleOCR</h3>
+            <p>Développé par Baidu, PaddleOCR s'est positionné comme un concurrent sérieux. Ses modèles PP-OCR sont conçus pour être légers (seulement 3,5 millions de paramètres) et rapides. Des comparaisons montrent que PaddleOCR peut atteindre une précision supérieure de <strong>5 à 8 %</strong> par rapport à Tesseract, tout en étant jusqu'à deux fois plus rapide sur des images complexes.</p>
+
+            <h2>2. Défis Techniques Spécifiques au Médical</h2>
+            <p>La reconnaissance d'ordonnances médicales présente des défis uniques qui limitent l'application directe des OCR standards :</p>
+            <ul>
+                <li><strong>Variabilité de l'écriture manuscrite :</strong> La calligraphie médicale est notoirement difficile à lire pour les machines, avec des taux d'erreur restant élevés (précision souvent entre 64-70%).</li>
+                <li><strong>Qualité des images :</strong> Les documents peuvent être scannés avec une résolution insuffisante, inclinés ou contenir du bruit, ce qui altère directement la lisibilité.</li>
+                <li><strong>Hétérogénéité structurelle :</strong> Contrairement aux formulaires fixes, les ordonnances varient considérablement d'un médecin à l'autre.</li>
+            </ul>
+
+            <h2>3. Stratégies d'Atténuation et Architecture</h2>
+            <p>Pour contourner ces problèmes, les systèmes modernes intègrent souvent une chaîne de traitement complexe :</p>
+            <ul>
+                <li><strong>Prétraitement d'image :</strong> Augmentation du contraste, binarisation et correction de l'orientation sont cruciales avant l'étape OCR.</li>
+                <li><strong>Détection de zones d'intérêt (ZDI) :</strong> Utilisation de modèles comme YOLO pour localiser précisément les blocs de texte avant reconnaissance.</li>
+                <li><strong>Correction contextuelle :</strong> Intégration de vocabulaires médicaux spécialisés pour corriger les erreurs de transcription (ex: distinguer un médicament d'un autre mot proche).</li>
+            </ul>
+
+            <h2>4. Conclusion et Perspectives</h2>
+            <p>Bien que les solutions open source comme Tesseract et PaddleOCR offrent des performances solides, leur adoption généralisée dans des environnements cliniques réels nécessite encore des améliorations, notamment sur la reconnaissance manuscrite. L'émergence des modèles multimodaux (VLMs) et des Transformers (comme TrOCR) représente la prochaine étape logique pour transformer la simple reconnaissance de texte en une véritable compréhension documentaire intelligente.</p>
+        </div>
+
+        <footer class="mt-12 pt-6 border-t text-center text-gray-500 text-sm">
+            <p>Article rédigé dans le cadre de la préparation au Doctorat en Informatique.</p>
+            <p>&copy; 2026 Moulayka</p>
+        </footer>
+    </article>
+
+</body>
+</html>
